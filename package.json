@@ -1,0 +1,14 @@
+{
+  "name": "lrar-connector",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal tool for sending French registered letters with acknowledgement of receipt (LRAR) through La Poste's online service.",
+  "type": "module",
+  "scripts": {
+    "explore": "node tools/explore-flow.mjs",
+    "test-letter": "node tools/make-test-letter.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.48.2"
+  }
+}
