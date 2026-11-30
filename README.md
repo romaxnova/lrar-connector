@@ -7,12 +7,29 @@ delivers it against signature, with the legal value of a counter registered lett
 
 ## Status
 
-Step 1, exploration. See **[laposte-lrel-flow.md](laposte-lrel-flow.md)** for the
-published flow, prices, cut-off time, proofs, blockers and the recommendation.
+- **Step 1, exploration: done.** See **[laposte-lrel-flow.md](laposte-lrel-flow.md)** for the
+  published flow, prices, cut-off time, proofs, blockers and the recommendation.
+- **Step 2, sending: the Claude-in-Chrome skill is ready** ([skill/lrar-send](skill/lrar-send/SKILL.md)).
+  Claude fills La Poste's form in your logged-in Chrome and stops at the summary page; you pay.
+- **Step 3, proofs: in the same skill.** G-Spot files the proof of deposit and the AR in
+  Drive and tracks the AR as a follow-up.
+- **Still to do, on your computer:** the live walk-through of the order form (checklist in
+  section 6 of the flow document). laposte.fr's Akamai protection still answers
+  `403 Access Denied` to cloud containers (checked again on 30 Nov 2026), so it can't be done
+  from a cloud session. The skill also records these observations while it sends the first
+  letters.
 
-Main finding so far: laposte.fr (Akamai) refuses traffic from data-centre IPs, so any
-automation has to run on a personal computer. The live walk-through of the order form is
-still to do (checklist in section 6 of that document).
+## Install the skill
+
+In the Claude desktop app with Claude in Chrome and the G-Spot connector enabled:
+
+```bash
+cd skill && zip -r ../lrar-send.zip lrar-send
+```
+
+Then Settings → Capabilities → Skills → upload `lrar-send.zip`. Ask Claude, for example,
+"envoie un recommandé avec AR à mon bailleur pour donner congé". Claude prepares the letter,
+fills the form, shows you the summary and price, and waits for you to pay.
 
 ## Walk-through tools
 
@@ -50,14 +67,15 @@ npm run explore
 
 ## Plan
 
-1. **Exploration** (this step): document the flow (`laposte-lrel-flow.md`).
-2. **Sending:** Claude in Chrome fills the form in your logged-in Chrome and you pay. If
-   the walk-through shows Playwright isn't challenged, build `lrar_prepare` instead: it
-   fills the form up to the summary and returns a screenshot and the price. `lrar_submit`
-   always asks you first.
-3. **Proofs:** the G-Spot connector picks up the proof of deposit and the digital AR from
-   Gmail, saves the PDFs to Drive (La Poste keeps them only one year), and tracks a
-   follow-up until the AR arrives.
+1. **Exploration** (done): document the flow (`laposte-lrel-flow.md`).
+2. **Sending** (done for the default path): Claude in Chrome fills the form in your
+   logged-in Chrome and you pay (`skill/lrar-send`). If the walk-through shows Playwright
+   isn't challenged, `lrar_prepare` can come later: it fills the form up to the summary and
+   returns a screenshot and the price. `lrar_submit` always asks you first.
+3. **Proofs** (done, in the skill): G-Spot picks up the proof of deposit and the digital AR
+   from Gmail, saves the PDFs to Drive (La Poste keeps them only one year), and tracks a
+   follow-up until the AR arrives. The Gmail query gets refined once the first real proof
+   email is seen.
 
 ## Rules
 

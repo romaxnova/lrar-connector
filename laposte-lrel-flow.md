@@ -15,6 +15,11 @@ Step 1 of the LRAR connector: understand La Poste's own online registered letter
 
 Nothing was paid, sent, or typed into any La Poste form.
 
+**Update (30 Nov 2026).** laposte.fr still answers `403 Access Denied` to a cloud
+container. The recommended path (section 7) is now built as a Claude skill,
+`skill/lrar-send`, which also records the section 6 observations during the first real
+letters.
+
 ---
 
 ## 1. Compte La Poste "avantages" page

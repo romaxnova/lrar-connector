@@ -2,3 +2,5 @@ node_modules/
 # Browser profile (logged-in session) and walk-through output (screenshots may show personal data)
 .profile/
 out/
+# Packaged skill
+*.zip
